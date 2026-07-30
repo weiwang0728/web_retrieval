@@ -8,7 +8,7 @@ INPUT="$PROJECT_DIR/data/example_tasks.json"       # 任务 JSON 文件
 OUTPUT="$PROJECT_DIR/test_results/uitars"  # 输出目录
 
 # ====== 构建 CDP_URLS ======
-# 本地 Chrome CDP（先用 bash ../../start_chrome_cdp.sh 启动 Chromium）
+# 本地 Chrome CDP（先用 bash scripts/start_chrome_cdp.sh 启动 Chromium）
 CDP_URLS=(
     "http://localhost:9222"
 )

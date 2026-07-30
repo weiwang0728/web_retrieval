@@ -1,0 +1,28 @@
+# WebRetriever core dependencies (agent + browser control)
+playwright
+openai
+numpy
+opencv-python
+Pillow
+requests
+
+# Config & cloud sandbox (src/agent/config.py, create_sandbox.py)
+python-dotenv
+tomli; python_version < "3.11"
+e2b
+
+# NavEval evaluation (src/eval/)
+tiktoken
+tldextract
+graphql-core
+
+# Local VLM serving (src/agent/app.py) — only needed for self-hosted Qwen2.5-VL/Qwen3-VL.
+# Uncomment if you deploy the model locally instead of using an API:
+# fastapi
+# uvicorn
+# torch
+# transformers
+# qwen-vl-utils
+
+# After installing, run once to fetch the browser:
+#   playwright install chromium
