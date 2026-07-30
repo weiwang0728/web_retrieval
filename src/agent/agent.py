@@ -413,6 +413,16 @@ class UITARSAgent:
         elif self.prompt_style == "qwen2vl_no_thought":
             self.prompt_template = prompts.UITARS_USR_PROMPT_NOTHOUGHT
 
+        if self.prompt_style == "kimi":
+            # Kimi-2.6 等通用多模态模型：裸 (x,y) 坐标、0-1000 归一化，
+            # 不使用 <|box_start|> token，解码更确定性。
+            self.prompt_action_space = prompts.KIMI_ACTION_SPACE
+            self.prompt_template = prompts.KIMI_USR_PROMPT_THOUGHT
+            self.model_type = "kimi"
+            self.frequency_penalty = 0.0
+        else:
+            self.frequency_penalty = 1.0
+
         self.thoughts = []
         self.actions = []
         self.observations = []
@@ -569,7 +579,8 @@ class UITARSAgent:
                     
                 messages.append({
                     "role": "assistant",
-                    "content": [{"type": "text", "text": add_box_token(history_response)}]
+                    # kimi 模板用裸坐标，历史消息不回插 <|box_start|> token
+                    "content": [{"type": "text", "text": history_response if self.prompt_style == "kimi" else add_box_token(history_response)}]
                 })
 
             cur_image = images[image_num]
@@ -602,7 +613,7 @@ class UITARSAgent:
                 response = self.vlm.chat.completions.create(
                     model=self.model,
                     messages=messages,
-                    frequency_penalty=1,
+                    frequency_penalty=self.frequency_penalty,
                     max_tokens=self.max_tokens,
                     temperature=temperature,
                     top_p=self.top_p

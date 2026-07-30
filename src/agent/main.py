@@ -287,6 +287,10 @@ def get_args():
     parser.add_argument("--api_key", type=str, default=None,
                         help="闭源模型 API key")
 
+    parser.add_argument("--prompt_style", type=str, default="qwen2vl_user",
+                        choices=["qwen2vl_user", "qwen25vl_normal", "qwen2vl_no_thought", "kimi"],
+                        help="Prompt 模板风格；kimi 用于 kimi-2.6 等通用多模态模型")
+
     # 5. 推理参数
 
     args = parser.parse_args()
@@ -406,6 +410,7 @@ if __name__ == "__main__":
             model=args.model,
             api_url=api_url,
             api_key=api_key,
+            prompt_style=args.prompt_style,
         )
         agent.logger = logger
 
